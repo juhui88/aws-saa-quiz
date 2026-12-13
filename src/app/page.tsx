@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ClientOnly } from "@/components/ClientOnly";
+import { Dashboard } from "@/components/Dashboard";
 
 const MODES: { href: string; title: string; desc: string; emoji: string }[] = [
   {
@@ -42,6 +44,10 @@ export default function Home() {
           724문항 · 풀이 기록은 이 기기의 브라우저에만 저장됩니다.
         </p>
       </section>
+
+      <ClientOnly fallback={<div className="h-40" />}>
+        <Dashboard />
+      </ClientOnly>
 
       <section className="grid gap-3 sm:grid-cols-2">
         {MODES.map((m) => (
