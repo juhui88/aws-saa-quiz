@@ -37,38 +37,12 @@ npm run build        # 정적 사이트 → out/
 
 구성: `out/` → 비공개 S3 버킷 → CloudFront (OAC) → `https://xxxx.cloudfront.net`
 
-### 1. 인프라 만들기 (한 번만)
+인프라(S3 버킷, CloudFront, GitHub OIDC 배포 역할, 이 레포의 Actions 변수)는
+[aws-saa-quiz-infra](https://github.com/juhui88/aws-saa-quiz-infra) 레포에서 Terraform으로 관리합니다.
 
-```bash
-aws cloudformation deploy \
-  --stack-name aws-saa-quiz \
-  --template-file infra/cloudfront-site.yml \
-  --capabilities CAPABILITY_IAM \
-  --region ap-northeast-2
-
-aws cloudformation describe-stacks --stack-name aws-saa-quiz \
-  --query "Stacks[0].Outputs" --output table
-```
-
-계정에 GitHub OIDC provider가 이미 있으면 `--parameter-overrides CreateGitHubOidcProvider=false` 를 붙이세요.
-
-템플릿이 만드는 것:
-- S3 버킷: 퍼블릭 접근 차단, CloudFront OAC 로만 읽기 가능
-- CloudFront 배포: HTTPS 리다이렉트, `/all/` → `/all/index.html` 로 바꾸는 CloudFront Function
-- GitHub Actions 용 IAM 역할 (OIDC): 이 레포의 `main` 브랜치만 assume 가능, 버킷 업로드와 캐시 무효화 권한만 있음
-
-### 2. GitHub 레포 변수 설정
-
-Settings → Secrets and variables → Actions → **Variables** 에 Outputs 값을 넣습니다.
-
-| 변수 | 값 |
-| --- | --- |
-| `AWS_ROLE_ARN` | `DeployRoleArn` |
-| `AWS_REGION` | `ap-northeast-2` |
-| `S3_BUCKET` | `BucketName` |
-| `CLOUDFRONT_DISTRIBUTION_ID` | `DistributionId` |
-
-이후 `main` 에 push 하면 `.github/workflows/deploy.yml` 이 빌드 → S3 업로드 → CloudFront 무효화를 합니다.
+인프라를 `terraform apply`하면 이 레포의 Actions 변수(`AWS_ROLE_ARN`, `AWS_REGION`, `S3_BUCKET`,
+`CLOUDFRONT_DISTRIBUTION_ID`)가 등록됩니다. 그 뒤로는 `main`에 push할 때마다
+`.github/workflows/deploy.yml`이 빌드 → S3 업로드 → CloudFront 무효화를 합니다.
 
 ### 수동 배포
 

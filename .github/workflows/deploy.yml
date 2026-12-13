@@ -16,7 +16,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # Skip until the repo variables from infra/README are set
+    # Skipped until aws-saa-quiz-infra (Terraform) has registered the repo variables
     if: ${{ vars.AWS_ROLE_ARN != '' }}
     steps:
       - uses: actions/checkout@v4
