@@ -5,6 +5,7 @@ import { isCorrect, useQuestions } from "@/lib/questions";
 import { GRADUATE_STREAK, useStore } from "@/lib/store";
 import { useHotkeys } from "@/lib/useHotkeys";
 import { QuestionCard, togglePick } from "./QuestionCard";
+import { BookmarkButton, NoteEditor } from "./QuestionExtras";
 
 export type PracticeResult = Record<string, boolean>;
 
@@ -96,6 +97,7 @@ export function Practice({ ids, initialIndex = 0, onIndexChange, onFinish, heade
         picked={myPick}
         revealed={revealed}
         onPick={(p) => setPicked((s) => ({ ...s, [id]: p }))}
+        tools={<BookmarkButton id={id} />}
       />
 
       {revealed && (
@@ -115,6 +117,8 @@ export function Practice({ ids, initialIndex = 0, onIndexChange, onFinish, heade
           )}
         </p>
       )}
+
+      {revealed && <NoteEditor key={`note-${id}`} id={id} />}
 
       <nav className="sticky bottom-0 -mx-4 flex gap-2 border-t border-zinc-200 bg-white/90 px-4 py-3 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90">
         <button type="button" className="btn-secondary" onClick={() => setIndex(index - 1)} disabled={index === 0}>

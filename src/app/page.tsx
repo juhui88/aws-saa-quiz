@@ -25,6 +25,12 @@ const MODES: { href: string; title: string; desc: string; emoji: string }[] = [
     title: "오답노트",
     desc: "틀린 문제가 자동으로 모여요. 연속 2번 맞히면 졸업!",
   },
+  {
+    href: "/bookmarks/",
+    emoji: "★",
+    title: "북마크 · 메모",
+    desc: "맞혔지만 헷갈렸던 문제, 직접 정리한 메모를 모아 다시 풀기.",
+  },
 ];
 
 export default function Home() {

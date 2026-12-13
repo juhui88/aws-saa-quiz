@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { QuestionCard, togglePick } from "@/components/QuestionCard";
+import { BookmarkButton, NoteEditor } from "@/components/QuestionExtras";
 import { isCorrect, shuffle, useQuestions } from "@/lib/questions";
 import { useStore, type ExamResult, type ExamSession } from "@/lib/store";
 import { useHotkeys } from "@/lib/useHotkeys";
@@ -338,7 +339,14 @@ function Result({ result, onBack }: { result: ExamResult; onBack: () => void }) 
         {shown.map(({ q, p }) => (
           <div key={q.id} className="border-t border-zinc-200 pt-6 dark:border-zinc-800">
             {p.length === 0 && <p className="mb-2 text-xs font-semibold text-rose-600">풀지 않은 문제</p>}
-            <QuestionCard q={q} picked={p} revealed onPick={() => {}} />
+            <QuestionCard
+              q={q}
+              picked={p}
+              revealed
+              onPick={() => {}}
+              tools={<BookmarkButton id={q.id} />}
+              footer={<NoteEditor id={q.id} />}
+            />
           </div>
         ))}
         {shown.length === 0 && <p className="text-center text-sm text-zinc-500">틀린 문제가 없어요!</p>}

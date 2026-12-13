@@ -42,6 +42,10 @@ export type State = {
   stats: Record<string, QStat>;
   /** 오답노트 */
   wrong: Record<string, WrongEntry>;
+  /** 북마크 (값: 추가 시각) */
+  bookmarks: Record<string, number>;
+  /** 문항별 내 메모 */
+  notes: Record<string, string>;
   /** 전체 문제 모드에서 마지막으로 보던 위치 */
   allIndex: number;
   /** 진행 중인 실전 모의고사 (새로고침해도 이어서) */
@@ -55,6 +59,8 @@ export type State = {
 type Actions = {
   record: (id: string, correct: boolean) => void;
   removeWrong: (id: string) => void;
+  toggleBookmark: (id: string) => void;
+  setNote: (id: string, text: string) => void;
   setAllIndex: (i: number) => void;
   setExam: (exam: ExamSession | null) => void;
   updateExam: (patch: Partial<ExamSession>) => void;
@@ -64,6 +70,8 @@ type Actions = {
 export const initialState: State = {
   stats: {},
   wrong: {},
+  bookmarks: {},
+  notes: {},
   allIndex: 0,
   exam: null,
   lastExam: null,
@@ -102,6 +110,20 @@ export const useStore = create<State & Actions>()(
           const wrong = { ...s.wrong };
           delete wrong[id];
           return { wrong };
+        }),
+      toggleBookmark: (id) =>
+        set((s) => {
+          const bookmarks = { ...s.bookmarks };
+          if (bookmarks[id]) delete bookmarks[id];
+          else bookmarks[id] = Date.now();
+          return { bookmarks };
+        }),
+      setNote: (id, text) =>
+        set((s) => {
+          const notes = { ...s.notes };
+          if (text.trim()) notes[id] = text;
+          else delete notes[id];
+          return { notes };
         }),
       setAllIndex: (allIndex) => set({ allIndex }),
       setExam: (exam) => set({ exam }),
