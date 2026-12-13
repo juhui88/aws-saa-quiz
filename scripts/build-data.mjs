@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC_MD = join(root, "data/source/questions.md");
 const SRC_ANS = join(root, "data/source/answers.txt");
-const OUT_JSON = join(root, "src/data/questions.json");
+const OUT_JSON = join(root, "public/data/questions.json");
 const OUT_IMG_DIR = join(root, "public/q");
 
 // 원본 PDF 오류로 Q354 (1)과 문제·보기가 완전히 같은 복제 문항. 정답(D)이 보기와 맞지 않아 제외한다.
