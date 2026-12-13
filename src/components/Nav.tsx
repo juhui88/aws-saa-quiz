@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const ITEMS: { href: string; label: string }[] = [
   { href: "/", label: "홈" },
   { href: "/all/", label: "전체" },
+  { href: "/random/", label: "랜덤 10" },
 ];
 
 export function Nav() {

@@ -7,6 +7,12 @@ const MODES: { href: string; title: string; desc: string; emoji: string }[] = [
     title: "전체 문제",
     desc: "Q1부터 순서대로 풀기. 마지막으로 보던 문제부터 이어서 풀 수 있어요.",
   },
+  {
+    href: "/random/",
+    emoji: "🎲",
+    title: "랜덤 10문제",
+    desc: "무작위 10문제를 풀고 바로 채점. 짧게 감 잡기 좋아요.",
+  },
 ];
 
 export default function Home() {
