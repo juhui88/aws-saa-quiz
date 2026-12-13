@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { isCorrect, useQuestions } from "@/lib/questions";
-import { useStore } from "@/lib/store";
+import { GRADUATE_STREAK, useStore } from "@/lib/store";
 import { useHotkeys } from "@/lib/useHotkeys";
 import { QuestionCard, togglePick } from "./QuestionCard";
 
@@ -22,6 +22,7 @@ type Props = {
 export function Practice({ ids, initialIndex = 0, onIndexChange, onFinish, header }: Props) {
   const { byId } = useQuestions();
   const record = useStore((s) => s.record);
+  const wrong = useStore((s) => s.wrong);
 
   const [index, setIndexState] = useState(() => Math.min(initialIndex, ids.length - 1));
   const [picked, setPicked] = useState<Record<string, string[]>>({});
@@ -105,7 +106,13 @@ export function Practice({ ids, initialIndex = 0, onIndexChange, onFinish, heade
               : "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
           }`}
         >
-          {result[id] ? "정답입니다!" : "틀렸습니다."}
+          {result[id] ? "정답입니다!" : "틀렸습니다. 오답노트에 저장했어요."}
+          {result[id] && wrong[id] && (
+            <span className="ml-1 font-normal">
+              (오답노트 연속 정답 {wrong[id].streak}/{GRADUATE_STREAK} · {GRADUATE_STREAK - wrong[id].streak}번 더 맞히면
+              오답노트에서 빠져요)
+            </span>
+          )}
         </p>
       )}
 

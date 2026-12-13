@@ -18,9 +18,9 @@ export function Loading() {
 }
 
 /** 브라우저 전용 + 문제 데이터 로딩 대기 영역 */
-export function ClientOnly({ children }: { children: ReactNode }) {
+export function ClientOnly({ children, fallback = <Loading /> }: { children: ReactNode; fallback?: ReactNode }) {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={fallback}>
       <BrowserGate>{children}</BrowserGate>
     </Suspense>
   );

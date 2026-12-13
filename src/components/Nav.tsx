@@ -2,12 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useStore } from "@/lib/store";
+import { ClientOnly } from "./ClientOnly";
+
+function WrongBadge() {
+  const n = useStore((s) => Object.keys(s.wrong).length);
+  if (!n) return null;
+  return (
+    <span className="ml-1 rounded-full bg-rose-500 px-1.5 text-[10px] font-bold text-white tabular-nums">{n}</span>
+  );
+}
 
 const ITEMS: { href: string; label: string }[] = [
   { href: "/", label: "홈" },
   { href: "/all/", label: "전체" },
   { href: "/random/", label: "랜덤 10" },
   { href: "/exam/", label: "실전" },
+  { href: "/wrong/", label: "오답노트" },
 ];
 
 export function Nav() {
@@ -31,6 +42,11 @@ export function Nav() {
               }`}
             >
               {it.label}
+              {it.href === "/wrong/" && (
+                <ClientOnly fallback={null}>
+                  <WrongBadge />
+                </ClientOnly>
+              )}
             </Link>
           );
         })}

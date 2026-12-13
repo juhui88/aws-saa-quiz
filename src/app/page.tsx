@@ -19,6 +19,12 @@ const MODES: { href: string; title: string; desc: string; emoji: string }[] = [
     title: "랜덤 10문제",
     desc: "무작위 10문제를 풀고 바로 채점. 짧게 감 잡기 좋아요.",
   },
+  {
+    href: "/wrong/",
+    emoji: "❌",
+    title: "오답노트",
+    desc: "틀린 문제가 자동으로 모여요. 연속 2번 맞히면 졸업!",
+  },
 ];
 
 export default function Home() {

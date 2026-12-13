@@ -10,6 +10,15 @@ export type QStat = {
   at: number; // 마지막 풀이 시각 (ms)
 };
 
+/** 오답노트에서 연속으로 이만큼 맞히면 졸업 */
+export const GRADUATE_STREAK = 2;
+
+export type WrongEntry = {
+  misses: number; // 틀린 횟수
+  streak: number; // 오답노트에 들어온 뒤 연속 정답 수
+  addedAt: number;
+};
+
 export type ExamSession = {
   ids: string[];
   picks: Record<string, string[]>;
@@ -31,6 +40,8 @@ export type ExamResult = {
 export type State = {
   /** 문항별 풀이 기록 */
   stats: Record<string, QStat>;
+  /** 오답노트 */
+  wrong: Record<string, WrongEntry>;
   /** 전체 문제 모드에서 마지막으로 보던 위치 */
   allIndex: number;
   /** 진행 중인 실전 모의고사 (새로고침해도 이어서) */
@@ -43,6 +54,7 @@ export type State = {
 
 type Actions = {
   record: (id: string, correct: boolean) => void;
+  removeWrong: (id: string) => void;
   setAllIndex: (i: number) => void;
   setExam: (exam: ExamSession | null) => void;
   updateExam: (patch: Partial<ExamSession>) => void;
@@ -51,6 +63,7 @@ type Actions = {
 
 export const initialState: State = {
   stats: {},
+  wrong: {},
   allIndex: 0,
   exam: null,
   lastExam: null,
@@ -64,7 +77,15 @@ export const useStore = create<State & Actions>()(
       record: (id, correct) =>
         set((s) => {
           const prev = s.stats[id] ?? { attempts: 0, correct: 0, last: false, at: 0 };
+          const wrong = { ...s.wrong };
+          const w = wrong[id];
+          if (!correct) wrong[id] = { misses: (w?.misses ?? 0) + 1, streak: 0, addedAt: w?.addedAt ?? Date.now() };
+          else if (w) {
+            if (w.streak + 1 >= GRADUATE_STREAK) delete wrong[id];
+            else wrong[id] = { ...w, streak: w.streak + 1 };
+          }
           return {
+            wrong,
             stats: {
               ...s.stats,
               [id]: {
@@ -75,6 +96,12 @@ export const useStore = create<State & Actions>()(
               },
             },
           };
+        }),
+      removeWrong: (id) =>
+        set((s) => {
+          const wrong = { ...s.wrong };
+          delete wrong[id];
+          return { wrong };
         }),
       setAllIndex: (allIndex) => set({ allIndex }),
       setExam: (exam) => set({ exam }),
