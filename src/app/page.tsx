@@ -1,6 +1,13 @@
 import Link from "next/link";
 
-const MODES: { href: string; title: string; desc: string; emoji: string }[] = [];
+const MODES: { href: string; title: string; desc: string; emoji: string }[] = [
+  {
+    href: "/all/",
+    emoji: "📚",
+    title: "전체 문제",
+    desc: "Q1부터 순서대로 풀기. 마지막으로 보던 문제부터 이어서 풀 수 있어요.",
+  },
+];
 
 export default function Home() {
   return (

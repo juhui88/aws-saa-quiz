@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const ITEMS: { href: string; label: string }[] = [{ href: "/", label: "홈" }];
+const ITEMS: { href: string; label: string }[] = [
+  { href: "/", label: "홈" },
+  { href: "/all/", label: "전체" },
+];
 
 export function Nav() {
   const pathname = usePathname();
