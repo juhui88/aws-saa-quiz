@@ -41,7 +41,10 @@ export default function Home() {
       <section>
         <h1 className="text-2xl font-extrabold tracking-tight">AWS SAA-C03 문제 풀이</h1>
         <p className="mt-1 text-sm text-zinc-500">
-          724문항 · 풀이 기록은 이 기기의 브라우저에만 저장됩니다.
+          724문항 · 풀이 기록은 이 기기의 브라우저에만 저장됩니다.{" "}
+          <Link href="/settings/" className="underline">
+            백업하기
+          </Link>
         </p>
       </section>
 

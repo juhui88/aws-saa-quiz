@@ -20,6 +20,7 @@ const ITEMS: { href: string; label: string }[] = [
   { href: "/exam/", label: "실전" },
   { href: "/wrong/", label: "오답노트" },
   { href: "/bookmarks/", label: "북마크" },
+  { href: "/settings/", label: "백업" },
 ];
 
 export function Nav() {
