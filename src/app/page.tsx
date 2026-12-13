@@ -2,6 +2,12 @@ import Link from "next/link";
 
 const MODES: { href: string; title: string; desc: string; emoji: string }[] = [
   {
+    href: "/exam/",
+    emoji: "🎯",
+    title: "실전 모의고사",
+    desc: "실제 시험처럼 65문항 / 130분. 제출 후 한 번에 채점하고 합격 여부를 알려줘요.",
+  },
+  {
     href: "/all/",
     emoji: "📚",
     title: "전체 문제",
