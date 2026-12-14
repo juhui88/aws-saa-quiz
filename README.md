@@ -2,6 +2,8 @@
 
 AWS Solutions Architect Associate (SAA-C03) 문제 724개를 웹에서 푸는 개인 학습용 사이트.
 
+**사이트: https://d2607unrxeesm9.cloudfront.net**
+
 - **실전 모의고사**: 65문항 / 130분, 제출 후 채점, 🚩 검토 표시, 합격선 72%
 - **랜덤 10문제**: 바로 채점, "안 푼 문제만" 옵션
 - **전체 문제**: Q1부터 순서대로, 마지막 위치 기억, 번호로 이동
@@ -35,7 +37,7 @@ npm run build        # 정적 사이트 → out/
 
 ## 배포 (S3 + CloudFront)
 
-구성: `out/` → 비공개 S3 버킷 → CloudFront (OAC) → `https://xxxx.cloudfront.net`
+구성: `out/` → 비공개 S3 버킷 → CloudFront (OAC) → https://d2607unrxeesm9.cloudfront.net
 
 인프라(S3 버킷, CloudFront, GitHub OIDC 배포 역할, 이 레포의 Actions 변수)는
 [aws-saa-quiz-infra](https://github.com/juhui88/aws-saa-quiz-infra) 레포에서 Terraform으로 관리합니다.
